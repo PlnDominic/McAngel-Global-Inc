@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import ScrollVideo from "@/components/ScrollVideo";
 import RoadTruck from "@/components/RoadTruck";
 import { Cta, Drive, Icon } from "@/components/Parts";
 import { services, site, steps } from "@/lib/site";
@@ -66,14 +65,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="scrub loading">
-        <div className="scrub-stage">
-          <img className="scrub-poster" src="/loading/mcangel-loading-scene-poster.jpg" width="1280" height="720" alt="" loading="lazy" />
-          <ScrollVideo wide="/loading/mcangel-loading-scene.mp4" playThrough={0.83} />
-          <img className="loading-exit" src="/loading/mcangel-rig.webp" width="1200" height="340" alt="" loading="lazy" />
-        </div>
-      </section>
-
       {/* Top-down road: one bend into a long straight that carries the four steps. */}
       <section className="road" aria-hidden="true">
         <div className="road-stage">
@@ -86,13 +77,12 @@ export default function Home() {
       </section>
       <Drive id="drive" lead="Four steps," title="from quote to departure" />
 
-      {/* Open water: the ship holds the middle while the reasons surface in pairs, then cloud closes the scene. */}
+      {/* Open water: the ship holds the middle while the reasons surface in pairs. */}
       <section id="ocean" className="ocean" aria-labelledby="ocean-h">
         <div className="ocean-stage">
           <Art name="ship-sea" width={1600} height={1600} className="sea" />
           <h2 id="ocean-h">Shipping that works as hard as you do</h2>
           <ul className="wrap">{reasons.map(([title, text], i) => <li key={title}><Icon name={["person", "tag", "phone", "pin"][i]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>
-          <Art name="cloud" width={1200} height={900} className="cloud" />
         </div>
       </section>
 

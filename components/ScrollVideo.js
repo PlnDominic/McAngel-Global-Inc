@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // Ties video time to scroll position inside the parent .scrub section.
 // Sources load only when motion is allowed and data saver is off, so those visitors get the still image only.
-export default function ScrollVideo({ wide, tall, playThrough = 1 }) {
+export default function ScrollVideo({ wide, tall }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function ScrollVideo({ wide, tall, playThrough = 1 }) {
     const onScroll = () => {
       if (!video.duration) return;
       const { top, height } = section.getBoundingClientRect();
-      const distance = (height - document.documentElement.clientHeight) * playThrough;
+      const distance = height - document.documentElement.clientHeight;
       if (distance <= 0) return;
       const progress = Math.min(1, Math.max(0, -top / distance));
       target = progress * (video.duration - 0.05);
@@ -50,7 +50,7 @@ export default function ScrollVideo({ wide, tall, playThrough = 1 }) {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
     };
-  }, [wide, tall, playThrough]);
+  }, [wide, tall]);
 
   return <video ref={ref} className="scrub-video" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />;
 }
