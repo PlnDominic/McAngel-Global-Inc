@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // Ties video time to scroll position inside the parent .scrub section.
 // Sources load only when motion is allowed and data saver is off, so those visitors get the still image only.
-export default function ScrollVideo({ wide, tall }) {
+export default function ScrollVideo({ wide, tall, playThrough = 1 }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -11,10 +11,16 @@ export default function ScrollVideo({ wide, tall }) {
     const section = video.closest(".scrub");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
 
-    // Start the download after the page has loaded so it doesn't compete with the page itself.
+    // The poster is the first frame, so nothing downloads until the visitor scrolls.
     const start = () => { video.src = tall && matchMedia("(orientation: portrait)").matches ? tall : wide; };
-    if (document.readyState === "complete") start();
-    else addEventListener("load", start, { once: true });
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      start();
+    }, { rootMargin: "150% 0px" });
+    const watch = () => near.observe(section);
+    if (scrollY > 0) watch();
+    else addEventListener("scroll", watch, { once: true, passive: true });
     let target = 0, frame = 0;
     const tick = () => {
       frame = 0;
@@ -26,22 +32,25 @@ export default function ScrollVideo({ wide, tall }) {
     const onScroll = () => {
       if (!video.duration) return;
       const { top, height } = section.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -top / (height - innerHeight)));
+      const distance = (height - document.documentElement.clientHeight) * playThrough;
+      if (distance <= 0) return;
+      const progress = Math.min(1, Math.max(0, -top / distance));
       target = progress * (video.duration - 0.05);
       frame ||= requestAnimationFrame(tick);
     };
     const onReady = () => { section.classList.add("ready"); onScroll(); };
-    video.addEventListener("loadedmetadata", onReady, { once: true });
-    video.addEventListener("loadeddata", onScroll, { once: true }); // seeks before data arrives can be dropped
+    video.addEventListener("loadeddata", onReady, { once: true });
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("load", start);
+      removeEventListener("scroll", watch);
+      near.disconnect();
+      video.removeEventListener("loadeddata", onReady);
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
     };
-  }, [wide, tall]);
+  }, [wide, tall, playThrough]);
 
   return <video ref={ref} className="scrub-video" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />;
 }

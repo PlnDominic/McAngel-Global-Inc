@@ -14,7 +14,7 @@ const inputs = [
 
 export default function QuoteForm() {
   const [state, setState] = useState({ status: "idle", errors: {} });
-  const id = useRef(null);
+  const attempt = useRef(null);
   const busy = useRef(false);
   const { status, errors, message } = state;
 
@@ -29,22 +29,26 @@ export default function QuoteForm() {
     if (busy.current) return;
     const form = event.currentTarget;
     const body = Object.fromEntries(new FormData(form));
-    const { errors: errs } = validateQuote(body);
+    const { data, errors: errs } = validateQuote(body);
     if (Object.keys(errs).length) return showErrors(form, errs, "Please check the highlighted fields.");
 
     busy.current = true;
     setState({ status: "sending", errors: {} });
-    id.current ??= crypto.randomUUID(); // kept across retries so a request is saved once
     try {
+      // Keep the key for an unchanged retry. Edited details are a new request.
+      const payload = JSON.stringify(data);
+      if (attempt.current?.payload !== payload) {
+        attempt.current = { id: crypto.randomUUID(), payload };
+      }
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, id: id.current }),
+        body: JSON.stringify({ ...data, company_website: body.company_website, id: attempt.current.id }),
         signal: AbortSignal.timeout(20_000),
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && result.ok) {
-        id.current = null;
+        attempt.current = null;
         setState({ status: "sent", errors: {} });
       } else if (result.errors) showErrors(form, result.errors, result.error);
       else setState({ status: "failed", errors: {}, message: result.error });
@@ -67,7 +71,7 @@ export default function QuoteForm() {
 
   return (
     <form method="post" action="/api/quote" onSubmit={submit} noValidate>
-      <noscript><p className="notice bad">This form needs JavaScript. Please call {site.phone} or email {site.email}.</p></noscript>
+      <noscript><p className="notice bad">To request a quote, call <a href={site.tel}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
       <fieldset className="field choices" aria-describedby={errors.type ? "type-error" : undefined}>
         <legend>What do you need help with?</legend>
         {enquiryTypes.map((type) => (
@@ -104,7 +108,6 @@ export default function QuoteForm() {
           </p>
         )}
       </div>
-      <p className="hint placeholder">[Placeholder: usual reply time, e.g. “We reply within one business day.”]</p>
       <button className="button" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"}</button>
       <p className="hint">We use these details only to answer your request. See our <a href="/privacy">privacy notice</a>.</p>
     </form>

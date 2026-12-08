@@ -1,19 +1,23 @@
 import Link from "next/link";
-import { mapUrl, nav, services, site } from "@/lib/site";
+import { mapUrl, nav, serviceId, services, site } from "@/lib/site";
 
 export default function Footer() {
   const titles = services.map(([title]) => title);
   return (
     <footer className="footer">
       <div className="wrap cols">
-        <p className="motto">{site.tagline}.</p>
+        <div>
+          <p className="motto">{site.tagline}.</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="footer-photo" src="/media/highway-sm.webp" width="720" height="402" alt="" loading="lazy" />
+        </div>
         <nav aria-labelledby="f-company">
           <h2 id="f-company">Company</h2>
           {[...nav, ["/privacy", "Privacy"]].map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
         <nav aria-labelledby="f-services">
           <h2 id="f-services">Services</h2>
-          {titles.map((title) => <Link key={title} href="/services">{title}</Link>)}
+          {titles.map((title) => <Link key={title} href={`/services#${serviceId(title)}`}>{title}</Link>)}
         </nav>
       </div>
       <div className="marquee" aria-hidden="true">
@@ -35,6 +39,7 @@ export default function Footer() {
         <img src="/map.svg" width="360" height="142" alt="World map marking Woodbridge, Ontario" loading="lazy" />
       </div>
       <p className="wrap small">© {new Date().getFullYear()} {site.name}</p>
+      <div className="dots" aria-hidden="true" />
     </footer>
   );
 }

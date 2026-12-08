@@ -19,14 +19,19 @@ function Copy() {
 
 export default function Hero() {
   if (has("wide.mp4") && has("poster.jpg")) {
+    const startPoster = has("poster-start.jpg");
+    const portrait = has("poster-tall.jpg") && has("tall.mp4");
     return (
-      <section className="hero scrub">
+      <section className={`hero scrub${portrait ? " hero-portrait" : ""}`}>
         <div className="scrub-stage">
-          <picture>
-            {has("poster-tall.jpg") && <source media="(orientation: portrait)" srcSet="/hero/poster-tall.jpg" />}
-            <img className="scrub-poster" src="/hero/poster.jpg" alt="" fetchPriority="high" />
-          </picture>
-          <ScrollVideo wide="/hero/wide.mp4" tall={has("tall.mp4") ? "/hero/tall.mp4" : undefined} />
+          <div className="hero-art">
+            <picture>
+              {portrait && <source media="(orientation: portrait)" srcSet="/hero/poster-tall.jpg" />}
+              <img className="scrub-poster" src={startPoster ? "/hero/poster-start.jpg" : "/hero/poster.jpg"} alt="" fetchPriority="high" />
+            </picture>
+          </div>
+          <ScrollVideo wide="/hero/wide.mp4" tall={portrait ? "/hero/tall.mp4" : undefined} />
+          {startPoster && <span className="hero-origin" aria-hidden="true">Woodbridge, Ontario</span>}
           <div className="hero-copy wrap"><Copy /></div>
         </div>
       </section>

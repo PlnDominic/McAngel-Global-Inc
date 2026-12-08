@@ -1,46 +1,58 @@
-import { Cta, PageHead } from "@/components/Parts";
-import { meta } from "@/lib/site";
+import Link from "next/link";
+import { Cta } from "@/components/Parts";
+import { meta, steps } from "@/lib/site";
 
 export const metadata = meta("/how-to-ship", "How to ship with us | McAngel Global",
   "How to request a shipping quote, what details to have ready, and how to prepare goods for air cargo.");
 
-const steps = [
-  ["Request a quote", "Send the form or call with the contents, size, weight and destination."],
-  ["Review and confirm", "Check the quote and ask about timing and paperwork before you agree."],
-  ["Pack and hand over", "Agree with us how and when your goods will reach us."],
-  ["Shipment travels", "Ask us for a shipment reference and how to follow its progress."],
-];
-
 export default function HowToShip() {
   return (
     <>
-      <PageHead title="Getting your shipment ready">Four steps, and what to have ready before you start.</PageHead>
-      <section>
+      <header className="pagehead dark">
         <div className="wrap">
-          <h2>The steps</h2>
-          <ol className="cards steps">{steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+          <h1>Getting your shipment ready</h1>
+          <p className="lead">What to gather for a quote, what to check before packing, and what happens next.</p>
+          <div className="actions"><Link href="/contact#quote" className="button">Get a quote</Link></div>
         </div>
-      </section>
-      <section className="tint">
-        <div className="wrap split">
-          <div>
-            <h2>Have these ready</h2>
+      </header>
+      <nav className="section-index" aria-label="In this guide">
+        <ul className="wrap">
+          <li><a href="#ready">Get ready for a quote<span aria-hidden="true">↓</span></a></li>
+          <li><a href="#pack">Before you pack<span aria-hidden="true">↓</span></a></li>
+          <li><a href="#steps">Follow the shipment steps<span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </nav>
+      <section className="tint" aria-label="Shipment preparation">
+        <div className="wrap split guide-prep">
+          <div id="ready" className="guide-topic">
+            <h2>Get ready for a quote</h2>
             <ul>
-              <li>A list of the contents and their approximate value</li>
-              <li>Number of pieces, with weight and dimensions of each</li>
-              <li>Recipient&apos;s name, address and phone number</li>
-              <li>When the shipment needs to arrive</li>
+              <li>List what you’re sending and its approximate value.</li>
+              <li>Count the packages and measure the weight and dimensions of each.</li>
+              <li>Have the destination city and country ready.</li>
+              <li>Include any date the shipment needs to arrive by.</li>
             </ul>
+            <p>Keep the recipient’s full address and contact details handy for when you confirm the shipment.</p>
           </div>
-          <div>
+          <div id="pack" className="guide-topic">
             <h2>Before you pack</h2>
             <ul>
               <li>Use sturdy boxes and cushion anything fragile.</li>
-              <li>Ask first about batteries, aerosols, liquids, perfumes or chemicals. Air transport restricts many of them.</li>
-              <li>Food, plants, medicine and high-value items may be limited by customs at the destination.</li>
-              <li>Duties and taxes may apply on arrival. Ask who pays them before you ship.</li>
+              <li>Tell us about batteries, aerosols, liquids, perfumes or chemicals before packing.</li>
+              <li>Ask about destination restrictions and who pays any duties or taxes on arrival.</li>
             </ul>
+            <p><a href="https://tc.canada.ca/en/dangerous-goods/safety-awareness-materials-faq/industry/transporting-batteries">Transport Canada’s guidance on shipping batteries</a></p>
           </div>
+        </div>
+      </section>
+      <section id="steps" className="guide-topic" aria-labelledby="guide-steps-title">
+        <div className="wrap">
+          <h2 id="guide-steps-title">From quote to departure</h2>
+          <ol className="guide-steps">
+            {steps.map(([title, description]) => (
+              <li key={title}><h3>{title}</h3><p>{description}</p></li>
+            ))}
+          </ol>
         </div>
       </section>
       <Cta />

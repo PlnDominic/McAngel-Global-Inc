@@ -29,16 +29,19 @@ The hero shows a drawn dot globe until these files exist in `public/hero/`, then
 | File | Needed | What |
 |---|---|---|
 | `wide.mp4` | yes | 16:9 clip |
-| `poster.jpg` | yes | still of the last frame (shown first, and to reduced-motion and data-saver visitors) |
-| `tall.mp4`, `poster-tall.jpg` | no | 9:16 versions for phones held upright |
+| `poster.jpg` | yes | shared inner-page artwork and fallback homepage still |
+| `poster-start.jpg` | no | first frame of `wide.mp4`, shown before scrolling and as the still for reduced-motion and data-saver visitors |
+| `tall.mp4`, `poster-tall.jpg` | no | portrait clip and its matching first frame |
 
 Encode with frequent keyframes so scrubbing is smooth, no audio, then rebuild:
 
     ffmpeg -i flow-wide.mp4 -an -vf "scale=1920:-2,fps=30" -c:v libx264 -crf 27 -preset slow -g 6 -pix_fmt yuv420p -movflags +faststart public/hero/wide.mp4
-    ffmpeg -sseof -0.1 -i flow-wide.mp4 -frames:v 1 -vf "scale=1920:-2" -q:v 4 public/hero/poster.jpg
+    ffmpeg -i public/hero/wide.mp4 -frames:v 1 -q:v 4 public/hero/poster-start.jpg
     ffmpeg -i flow-tall.mp4 -an -vf "scale=1080:-2,fps=30" -c:v libx264 -crf 27 -preset slow -g 6 -pix_fmt yuv420p -movflags +faststart public/hero/tall.mp4
-    ffmpeg -sseof -0.1 -i flow-tall.mp4 -frames:v 1 -vf "scale=1080:-2" -q:v 4 public/hero/poster-tall.jpg
+    ffmpeg -i public/hero/tall.mp4 -frames:v 1 -q:v 4 public/hero/poster-tall.jpg
 
 Aim for under about 3 MB per video; raise `-crf` to shrink it.
+
+The truck, ship, plane, water and cloud layers are in `public/media/`; their scroll motion is CSS in `app/globals.css`. How the page compares with the reference layout is recorded in `docs/parity.md`.
 
 The globe and footer map dots come from public-domain Natural Earth land data (via world-atlas).
