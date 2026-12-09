@@ -79,13 +79,19 @@ section { padding-block: var(--pad); }
   .header .button.quote, .menu { min-height: 2.75rem; }
   .header .button.quote { display: inline-grid; place-items: center; }
 }
+/* Keep logo, Quote and the hamburger on one row on every phone. */
+@media (width < 30rem) {
+  .bar { gap: .5rem; }
+  .bar .logo { font-size: clamp(.9rem, 4.8vw, 1.35rem); }
+  .header .button.quote { padding-inline: .8rem; }
+  .quote-full { display: none; }
+  .quote-short { display: inline; }
+}
 @media (width < 24rem) {
   .wrap { width: calc(100% - 2rem); }
   .bar { gap: .25rem; }
   .bar .logo { font-size: clamp(.9rem, 4.5vw, 1.05rem); }
   .header .button.quote, .menu { padding: .5rem .55rem; font-size: .8rem; }
-  .quote-full { display: none; }
-  .quote-short { display: inline; }
 }
 
 /* Hero */
