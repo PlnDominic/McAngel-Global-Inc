@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
+import Preloader from "@/components/Preloader";
 import { meta, site } from "@/lib/site";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
+        <Preloader />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

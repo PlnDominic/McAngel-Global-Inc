@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import LoadingScene from "@/components/LoadingScene";
 import RoadTruck from "@/components/RoadTruck";
+import Speed from "@/components/Speed";
 import { Cta, Drive, Icon } from "@/components/Parts";
 import { services, site, steps } from "@/lib/site";
 
@@ -47,7 +49,12 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
       <Hero />
-      <div className="atmosphere" aria-hidden="true" />
+      <Speed />
+      <div className="atmosphere" aria-hidden="true">
+        <Art name="cloud" width={1200} height={900} className="puff far" />
+        <Art name="plane" width={754} height={691} className="flyer" />
+        <Art name="cloud" width={1200} height={900} className="puff near" />
+      </div>
 
       <section>
         <div className="wrap statement">
@@ -62,6 +69,14 @@ export default function Home() {
               {figures.map(([value, label], i) => <div key={label} className="reveal" style={{ "--d": i }}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section className="scrub loading">
+        <div className="scrub-stage">
+          <img className="scrub-poster" src="/loading/lift/lg/01.webp" width="1280" height="720" alt="" loading="lazy" />
+          <LoadingScene />
+          <img className="loading-exit" src="/loading/mcangel-rig.webp" width="1200" height="340" alt="" loading="lazy" />
         </div>
       </section>
 
@@ -81,6 +96,7 @@ export default function Home() {
       <section id="ocean" className="ocean" aria-labelledby="ocean-h">
         <div className="ocean-stage">
           <Art name="ship-sea" width={1600} height={1600} className="sea" />
+          <Art name="cloud" width={1200} height={900} className="haze" />
           <h2 id="ocean-h">Shipping that works as hard as you do</h2>
           <ul className="wrap">{reasons.map(([title, text], i) => <li key={title}><Icon name={["person", "tag", "phone", "pin"][i]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>
         </div>
@@ -120,7 +136,7 @@ export default function Home() {
           <div className="split">
             <ul>{reading.map(([href, title], i) => <li key={href} className="reveal" style={{ "--d": i }}><Link href={href}>{title}</Link></li>)}</ul>
             <div className="reveal">
-              <Art name="ship" width={1376} height={768} />
+              <div className="window"><Art name="ship" width={1376} height={768} /></div>
               <p><Link className="button" href="/how-to-ship">How to ship</Link></p>
             </div>
           </div>

@@ -51,6 +51,7 @@ export function Actions() {
 export function Cta() {
   return (
     <section className="dark cta">
+      <img className="cta-plane" src="/media/plane-side.webp" width="831" height="762" alt="" loading="lazy" />
       <div className="wrap">
         <h2 className="reveal">Ready to send it?</h2>
         <p className="reveal" style={{ "--d": 1 }}>Tell us what it is and where it&apos;s going.</p>
