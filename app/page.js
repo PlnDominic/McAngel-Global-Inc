@@ -102,6 +102,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="dark reading" aria-labelledby="reading-h">
+        <div className="wrap">
+          <h2 id="reading-h" className="twotone reveal"><span>Know first.</span> Before you ship</h2>
+          <div className="split">
+            <ul>{reading.map(([href, title], i) => <li key={href} className="reveal" style={{ "--d": i }}><Link href={href}>{title}</Link></li>)}</ul>
+            <div className="reveal">
+              <div className="window"><Art name="ship" width={1376} height={768} /></div>
+              <p><Link className="button" href="/how-to-ship">How to ship</Link></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Dark panel with the truck on its top edge; the columns travel sideways as you scroll. */}
       <section id="freight" className="freight" aria-labelledby="freight-h">
         <div className="freight-stage">
@@ -130,18 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="dark reading" aria-labelledby="reading-h">
-        <div className="wrap">
-          <h2 id="reading-h" className="twotone reveal"><span>Know first.</span> Before you ship</h2>
-          <div className="split">
-            <ul>{reading.map(([href, title], i) => <li key={href} className="reveal" style={{ "--d": i }}><Link href={href}>{title}</Link></li>)}</ul>
-            <div className="reveal">
-              <div className="window"><Art name="ship" width={1376} height={768} /></div>
-              <p><Link className="button" href="/how-to-ship">How to ship</Link></p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Cta />
 
       <section id="faq" aria-labelledby="faq-title">
         <div className="wrap faq">
@@ -164,7 +166,6 @@ export default function Home() {
           <p className="aside">Still have a question?<br /><a href={`mailto:${site.email}`}>Email us</a></p>
         </div>
       </section>
-      <Cta />
     </>
   );
 }
