@@ -12,7 +12,12 @@ export default function ScrollVideo({ wide, tall }) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
 
     // The poster is the first frame, so nothing downloads until the visitor scrolls.
-    const start = () => { video.src = tall && matchMedia("(orientation: portrait)").matches ? tall : wide; };
+    const start = () => {
+      video.muted = true;
+      video.src = tall && matchMedia("(orientation: portrait)").matches ? tall : wide;
+      // iPhones fetch no frames until the video has been played once; refused in Low Power Mode, where the still stays.
+      video.play()?.then(() => video.pause()).catch(() => {});
+    };
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();

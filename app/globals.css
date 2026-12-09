@@ -607,3 +607,14 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 .ocean-stage { padding-bottom: 11rem; }
 .reading { padding-bottom: calc(var(--pad) + 10rem); }
 .cta { padding-bottom: calc(var(--pad) * 1.4 + 8rem); }
+
+/* Hamburger: three bars that cross when the menu is open. */
+.header .menu { width: 2.75rem; height: 2.75rem; padding: 0; flex: none; }
+.bars, .bars::before, .bars::after { display: block; width: 1.2rem; height: 2px; margin-inline: auto; border-radius: 2px; background: currentColor; transition: transform .2s; }
+.bars { position: relative; }
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+.bars::before { transform: translateY(-6px); }
+.bars::after { transform: translateY(6px); }
+.menu[aria-expanded="true"] .bars { background: transparent; }
+.menu[aria-expanded="true"] .bars::before { transform: rotate(45deg); background: var(--white); }
+.menu[aria-expanded="true"] .bars::after { transform: rotate(-45deg); background: var(--white); }

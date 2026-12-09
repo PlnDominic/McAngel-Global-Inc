@@ -48,7 +48,7 @@ export default function Header() {
           <span className="quote-full">Get a quote</span><span className="quote-short">Quote</span>
         </Link>
         <button ref={button} type="button" className="menu" aria-expanded={open} aria-controls="nav"
-          onClick={() => setOpenOn(open ? null : path)}>{open ? "Close" : "Menu"}</button>
+          aria-label={open ? "Close menu" : "Menu"} onClick={() => setOpenOn(open ? null : path)}><span className="bars" aria-hidden="true" /></button>
       </div>
       <noscript><style>{`#nav{display:flex!important}.menu{display:none!important}`}</style></noscript>
     </header>
