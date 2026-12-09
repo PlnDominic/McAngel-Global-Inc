@@ -339,7 +339,7 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 .placeholder { background: #ffe3cc; color: var(--black); padding: .35rem .6rem; border-radius: .4rem; }
 
 /* Footer */
-.footer { background: var(--white); padding-top: 4rem; border-top: 1px solid var(--rule); }
+.footer { background: var(--white); padding-top: 4rem; }
 .footer a { color: var(--black); text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 .footer h2 { font: 600 .8rem/1.4 "Archivo", sans-serif; text-transform: none; color: var(--muted); margin: 0 0 .75rem; }
@@ -370,7 +370,9 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 .scrub .hero-copy { align-self: end; padding-bottom: clamp(2rem, 8vh, 5rem); }
 
 /* Container-loading sequence: no text over it, so no dark scrim. */
-.loading { height: 600svh; background: #fdfdfd; }
+.loading { height: 600svh; background: var(--white); }
+/* The footage's white is #fdfdfd; lift it to the page's white so no box edge shows. */
+.loading-canvas, .loading .scrub-poster, .loading-exit { filter: brightness(1.01); }
 .loading-canvas { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; }
 .loading.ready .scrub-poster { visibility: hidden; }
 /* The loaded truck stands on the same road the next block drives along. */
@@ -387,7 +389,7 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 .loading-exit { display: none; }
 /* Only while the stage is pinned: on a still layout the offset would push the picture into the next block. */
 @media screen and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-  .loading .scrub-stage { top: calc(50svh - var(--truck-width) * .302 - var(--t)); height: calc(var(--truck-width) * .604 + var(--t) * 2); }
+  .loading .scrub-stage { top: calc(50svh - var(--truck-width) * .7 - var(--t)); height: calc(var(--truck-width) * 1.4 + var(--t) * 2); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -425,7 +427,7 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 
     /* One road for both blocks: this one takes over, in the same place, the moment the loaded truck has driven off. */
     .road { --y: calc(50svh + var(--truck-width) * .263); position: relative; z-index: 1; margin-top: -100svh; background: none; height: 220svh; view-timeline: --road block; }
-    .road-stage { background: #fdfdfd; animation: appear linear both; animation-timeline: --road; animation-range: contain 0% contain .2%; }
+    .road-stage { background: var(--white); animation: appear linear both; animation-timeline: --road; animation-range: contain 0% contain .2%; }
     @keyframes appear { from { visibility: hidden; } to { visibility: visible; } }
     .road-stage { --stage-height: 100svh; position: sticky; top: 0; }
     .road-truck { animation: drive-road linear both; animation-timeline: --road; animation-range: contain 0% contain 100%; }
@@ -438,7 +440,7 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 @media screen and (prefers-reduced-motion: no-preference) and (min-height: 38rem) {
   @supports (animation-timeline: view()) {
     .ocean { height: 340svh; view-timeline: --sea block; }
-    .ocean-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 6rem 0 1.5rem; }
+    .ocean .ocean-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 6rem 0 1.5rem; }
     .ocean ul { flex: 1; min-height: 0; margin-block: 0; grid-template-columns: 1fr; align-content: end; }
     .ocean li:nth-child(odd) { grid-area: 1 / 1; }
     .ocean li:nth-child(even) { grid-area: 2 / 1; }
@@ -579,3 +581,10 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
   .speed { display: block; position: fixed; z-index: 15; left: 1.25rem; bottom: 1.25rem; font: .75rem ui-monospace, monospace; text-transform: uppercase; padding: .15rem .5rem; border-radius: 1rem; background: var(--white); color: var(--black); box-shadow: 0 0 0 1px var(--rule); pointer-events: none; opacity: 0; transition: opacity .3s; }
   .speed.on { opacity: 1; }
 }
+
+/* No hard edges between blocks: each dark or photo block fades into the white around it. */
+.ocean, .reading, .cta { position: relative; }
+.ocean::after, .reading::after, .cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10rem; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--white)); }
+.ocean-stage { padding-bottom: 11rem; }
+.reading { padding-bottom: calc(var(--pad) + 10rem); }
+.cta { padding-bottom: calc(var(--pad) * 1.4 + 8rem); }
