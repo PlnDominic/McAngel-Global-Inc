@@ -38,7 +38,7 @@ export default function Footer() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/map.svg" width="360" height="142" alt="World map marking Woodbridge, Ontario" loading="lazy" />
       </div>
-      <p className="wrap small">© {new Date().getFullYear()} {site.name}</p>
+      <p className="wrap small">© {new Date().getFullYear()} {site.name} · Developed By: <a href="https://www.ecstasytechnologies.com">Ecstasy Technologies</a></p>
       <div className="dots" aria-hidden="true" />
     </footer>
   );
