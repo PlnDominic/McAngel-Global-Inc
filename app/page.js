@@ -96,6 +96,7 @@ export default function Home() {
       <section id="ocean" className="ocean" aria-labelledby="ocean-h">
         <div className="ocean-stage">
           <Art name="ship-sea" width={1600} height={1600} className="sea" />
+          <Art name="plane" width={754} height={691} className="overflight" />
           <Art name="cloud" width={1200} height={900} className="haze" />
           <h2 id="ocean-h">Shipping that works as hard as you do</h2>
           <ul className="wrap">{reasons.map(([title, text], i) => <li key={title}><Icon name={["person", "tag", "phone", "pin"][i]} /><h3>{title}</h3><p>{text}</p></li>)}</ul>

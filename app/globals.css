@@ -509,7 +509,7 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 .puff { -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
 .haze { -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
 .flyer { z-index: 1; }
-.haze { display: none; }
+.haze, .overflight { display: none; }
 .cta-plane { width: clamp(6rem, 13vw, 12rem); left: 6%; top: 12%; opacity: .5; rotate: -12deg; }
 .window { overflow: clip; border-radius: .75rem; margin-bottom: 1.5rem; }
 .reading .window img { display: block; margin: 0; border-radius: 0; }
@@ -558,6 +558,9 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
 @media screen and (prefers-reduced-motion: no-preference) and (min-height: 38rem) {
   @supports (animation-timeline: view()) {
     .haze { display: block; position: fixed; z-index: -1; width: 130%; max-width: none; left: -15%; top: 0; opacity: .3; animation: haze linear both; animation-timeline: --sea; }
+    /* The plane crosses the middle of the ship on its own heading (about 32 degrees), under the passing cloud. */
+    .overflight { display: block; position: fixed; z-index: -1; pointer-events: none; --w: clamp(9rem, 24vw, 22rem); width: var(--w); height: auto; left: calc(50% - var(--w) / 2); top: calc(50svh - var(--w) * .46); filter: drop-shadow(-2rem 3rem 1.25rem rgb(0 10 30 / .4)); animation: overflight linear both; animation-timeline: --sea; animation-range: contain 5% contain 90%; }
+    @keyframes overflight { from { translate: -75vw 47vw; } to { translate: 75vw -47vw; } }
     @keyframes haze { from { translate: -12% 70svh; scale: 1; } to { translate: 14% -110svh; scale: 1.5; } }
   }
 }
