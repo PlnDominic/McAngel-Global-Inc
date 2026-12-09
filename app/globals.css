@@ -128,6 +128,8 @@ section { padding-block: var(--pad); }
 
 /* Services: dark panel with the truck on its top edge. Grid by default; a sideways rail when scroll animation runs. */
 .loading, .freight, .road { --truck-width: min(76vw, 40rem, 72svh); }
+/* The loading scene and the road it hands over to run a size smaller, so the crane has room around it. */
+.loading, .road { --truck-width: min(64vw, 32rem, 58svh); }
 .freight { padding: 0; }
 .freight-stage { display: flex; flex-direction: column; overflow: clip; padding-top: 5rem; }
 .yard { position: relative; display: grid; justify-items: center; align-items: end; }

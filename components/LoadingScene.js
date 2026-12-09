@@ -52,7 +52,7 @@ export default function LoadingScene() {
 
       const tw = exit.offsetWidth || Math.min(W * .76, 640);
       const ground = H / 2 + tw * .263;
-      const fw = Math.min(W, tw * 1.6), k = fw / 1280;
+      const fw = Math.min(W * .9, tw * 1.6), k = fw / 1280;
       const fx = (W - fw) / 2, fy = ground - 702 * k;
       const part = ([x, y, w, h], to, img = front) => ctx.drawImage(img, x, y, w, h, ...to);
       const onFront = ([x, y, w, h]) => [fx + x * k, fy + y * k, w * k, h * k];
