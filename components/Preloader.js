@@ -10,7 +10,7 @@ export default function Preloader() {
   return (
     // shortcut: the count is timed, not tied to asset loading; wire it up if the hero gets heavy enough to matter.
     <div className="preloader" aria-hidden="true">
-      <span className="logo">McAngel</span>
+      <span className="logo">MicAngel</span>
       <img src="/map.svg" width="360" height="142" alt="" />
       <span className="count" />
     </div>

@@ -1,7 +1,7 @@
 import { PageHead } from "@/components/Parts";
 import { meta, site } from "@/lib/site";
 
-export const metadata = meta("/privacy", "Privacy notice | McAngel Global", "What McAngel Global collects through this website and how it is used.");
+export const metadata = meta("/privacy", "Privacy notice | MicAngel Global", "What MicAngel Global collects through this website and how it is used.");
 
 export default function Privacy() {
   return (

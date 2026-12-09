@@ -63,7 +63,7 @@ export default function Home() {
             <h2 className="twotone reveal"><span>We carry it.</span> You can count on it.</h2>
           </div>
           <div>
-            <p className="big reveal">McAngel Global arranges shipping and freight forwarding for people and businesses sending goods abroad. One company to call, from Woodbridge to the destination.</p>
+            <p className="big reveal">MicAngel Global arranges shipping and freight forwarding for people and businesses sending goods abroad. One company to call, from Woodbridge to the destination.</p>
             <p className="reveal" style={{ "--d": 1 }}><Link className="button outline" href="/how-to-ship">How shipping works</Link></p>
             <dl className="figures">
               {figures.map(([value, label], i) => <div key={label} className="reveal" style={{ "--d": i }}><dt>{label}</dt><dd>{value}</dd></div>)}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Cta } from "@/components/Parts";
 import { meta, steps } from "@/lib/site";
 
-export const metadata = meta("/how-to-ship", "How to ship with us | McAngel Global",
+export const metadata = meta("/how-to-ship", "How to ship with us | MicAngel Global",
   "How to request a shipping quote, what details to have ready, and how to prepare goods for air cargo.");
 
 export default function HowToShip() {

@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL(site.url),
   ...meta("/", `${site.name} | Air cargo and freight forwarding, Woodbridge ON`,
-    "Shipping, freight forwarding and worldwide air cargo from Woodbridge, Ontario. Request a quote or call McAngel Global."),
+    "Shipping, freight forwarding and worldwide air cargo from Woodbridge, Ontario. Request a quote or call MicAngel Global."),
   twitter: { card: "summary_large_image" },
 };
 export const viewport = { themeColor: "#05070d" };

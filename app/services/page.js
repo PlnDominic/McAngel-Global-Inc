@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Cta } from "@/components/Parts";
 import { meta, serviceId, services } from "@/lib/site";
 
-export const metadata = meta("/services", "Services: air cargo and freight forwarding | McAngel Global",
+export const metadata = meta("/services", "Services: air cargo and freight forwarding | MicAngel Global",
   "Air cargo, freight forwarding and worldwide shipping arranged from Woodbridge, Ontario.");
 
 export default function Services() {

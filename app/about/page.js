@@ -3,15 +3,15 @@ import Link from "next/link";
 import { Cta } from "@/components/Parts";
 import { mapUrl, meta, site } from "@/lib/site";
 
-export const metadata = meta("/about", "About McAngel Global | Freight forwarding in Woodbridge",
-  "Learn how McAngel Global arranges air cargo and international shipments for people and businesses from Woodbridge, Ontario.");
+export const metadata = meta("/about", "About MicAngel Global | Freight forwarding in Woodbridge",
+  "Learn how MicAngel Global arranges air cargo and international shipments for people and businesses from Woodbridge, Ontario.");
 
 export default function About() {
   return (
     <>
       <header className="pagehead dark">
         <div className="wrap">
-          <h1>About McAngel Global</h1>
+          <h1>About MicAngel Global</h1>
           <p className="lead">Air cargo and freight forwarding from Woodbridge, Ontario.</p>
           <div className="actions"><Link href="/services" className="button">Explore our services</Link></div>
         </div>

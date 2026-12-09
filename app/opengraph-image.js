@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "McAngel Global Inc. Your items are in safe hands.";
+export const alt = "MicAngel Global Inc. Your items are in safe hands.";
 
 export default function Image() {
   return new ImageResponse(

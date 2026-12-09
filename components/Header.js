@@ -38,7 +38,7 @@ export default function Header() {
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <div className="wrap bar">
-        <Link href="/" className="logo" onClick={close}>McAngel<span>Global Inc</span></Link>
+        <Link href="/" className="logo" onClick={close}>MicAngel<span>Global Inc</span></Link>
         <nav id="nav" aria-label="Main">
           {nav.map(([href, label], index) => (
             <Link key={href} ref={index === 0 ? firstLink : undefined} href={href} aria-current={path === href ? "page" : undefined} onClick={close}>{label}</Link>

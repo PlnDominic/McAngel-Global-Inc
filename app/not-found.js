@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Actions, PageHead } from "@/components/Parts";
 import { nav } from "@/lib/site";
 
-export const metadata = { title: "Page not found | McAngel Global" };
+export const metadata = { title: "Page not found | MicAngel Global" };
 
 export default function NotFound() {
   return (

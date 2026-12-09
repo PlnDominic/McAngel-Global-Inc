@@ -1,4 +1,4 @@
-# McAngel Global Inc website
+# MicAngel Global Inc website
 
 Next.js (App Router) on Node.js. Quote requests are saved in Supabase.
 

@@ -2,8 +2,8 @@ import Link from "next/link";
 import QuoteForm from "@/components/QuoteForm";
 import { mapUrl, meta, site } from "@/lib/site";
 
-export const metadata = meta("/contact", "Contact and quote request | McAngel Global",
-  "Request a shipping quote, call 416-457-1174, or visit McAngel Global at 610 Hanlan Rd, Woodbridge, Ontario.");
+export const metadata = meta("/contact", "Contact and quote request | MicAngel Global",
+  "Request a shipping quote, call 416-457-1174, or visit MicAngel Global at 610 Hanlan Rd, Woodbridge, Ontario.");
 
 export default function Contact() {
   return (
