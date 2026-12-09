@@ -607,12 +607,6 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
   .speed.on { opacity: 1; }
 }
 
-/* No hard edges between blocks: each dark or photo block fades into the white around it. */
-.ocean, .reading, .cta { position: relative; }
-.ocean::after, .reading::after, .cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10rem; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--white)); }
-.ocean-stage { padding-bottom: 11rem; }
-.reading { padding-bottom: calc(var(--pad) + 10rem); }
-.cta { padding-bottom: calc(var(--pad) * 1.4 + 8rem); }
 
 /* Hamburger: three bars that cross when the menu is open. */
 .header .menu { width: 2.75rem; height: 2.75rem; padding: 0; flex: none; }
