@@ -490,6 +490,25 @@ form .button:hover, .notice .button:hover { background: var(--blue); border-colo
     @keyframes arrive { from { translate: 75vw 0; } }
   }
 }
+/* Phones: the same pinned rail, with the truck hauling across from left to right as the services come past. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (width < 56rem) {
+  @supports (animation-timeline: view()) {
+    .freight { height: 320svh; view-timeline: --freight block; }
+    .freight-stage { position: sticky; top: 0; height: 100svh; }
+    .panel { gap: 1.25rem; padding-block: 1.5rem; }
+    .rail { display: flex; width: max-content; margin: 0; gap: 2rem; padding-inline: 1.25rem; animation: rail linear both; animation-timeline: --freight; animation-range: contain 4% contain 96%; }
+    .rail > .intro, .freight-cards > article { width: min(78vw, 22rem); }
+    .freight-cards { display: contents; }
+    .ghost-word { animation: ghost linear both; animation-timeline: --freight; }
+    .rig { animation: haul linear both; animation-timeline: --freight; animation-range: entry 40% contain 100%; }
+    /* give the truck some air: the panel takes only what it needs */
+    .yard { flex: 1; align-content: end; }
+    .panel { flex: none; }
+    @keyframes rail { to { translate: calc(-100% + 100vw) 0; } }
+    @keyframes ghost { from { translate: 30vw 0; } to { translate: -55% 0; } }
+    @keyframes haul { from { translate: -85vw 0; } to { translate: 12vw 0; } }
+  }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   .marquee p { animation: slide 45s linear infinite; }
   .marquee:hover p { animation-play-state: paused; }
